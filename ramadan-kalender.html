@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramadan Kalender 1447 H</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dark: #8B6914;
+  --teal-light: #2A8A9F;
+  --deep: #0D1F2D;
+  --deep2: #162637;
+  --cream: #FDF6E3;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--deep);
+  color: var(--cream);
+  font-family: 'Tajawal', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(201,168,76,0.07) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(26,92,107,0.1) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Cpath d='M30 0L37.5 15H52.5L41.25 24.375L45 37.5L30 30L15 37.5L18.75 24.375L7.5 15H22.5Z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none; z-index:0;
+}
+.container { position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:20px; }
+
+header { text-align:center; padding:40px 20px 24px; }
+.arabic-ornament { font-family:'Amiri',serif; font-size:2rem; color:var(--gold); opacity:.8; letter-spacing:.3em; display:block; margin-bottom:8px; }
+header h1 { font-family:'Amiri',serif; font-size:clamp(2rem,5vw,3.5rem); color:var(--gold-light); text-shadow:0 0 40px rgba(201,168,76,.3); }
+header h2 { font-family:'Tajawal',sans-serif; color:var(--gold-light); font-size:1.3rem; margin-top:4px; }
+header p { color:rgba(253,246,227,.5); font-size:.9rem; margin-top:6px; letter-spacing:.15em; text-transform:uppercase; }
+.header-divider { display:flex; align-items:center; gap:16px; margin:18px auto; max-width:400px; }
+.header-divider::before,.header-divider::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+
+.info-bar { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:24px; }
+.info-pill { background:rgba(201,168,76,.1); border:1px solid rgba(201,168,76,.25); border-radius:30px; padding:7px 18px; font-size:.85rem; color:var(--gold-light); }
+
+.stats-bar { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-bottom:24px; }
+.stat-card { background:rgba(22,38,55,.7); border:1px solid rgba(201,168,76,.12); border-radius:12px; padding:14px 16px; text-align:center; }
+.stat-num { font-family:'Amiri',serif; font-size:2rem; color:var(--gold); line-height:1; }
+.stat-label { font-size:.7rem; color:rgba(253,246,227,.45); text-transform:uppercase; letter-spacing:.1em; margin-top:4px; }
+
+.legend { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:22px; }
+.family-badge { display:flex; align-items:center; gap:7px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:20px; padding:6px 16px; font-size:.85rem; }
+.dot { width:11px; height:11px; border-radius:50%; flex-shrink:0; display:inline-block; }
+
+.tabs { display:flex; gap:4px; justify-content:center; margin-bottom:24px; background:rgba(255,255,255,.04); border-radius:40px; padding:4px; max-width:400px; margin-left:auto; margin-right:auto; }
+.tab { flex:1; padding:10px 20px; border-radius:36px; border:none; background:transparent; color:rgba(253,246,227,.5); font-family:'Tajawal',sans-serif; font-size:.9rem; cursor:pointer; transition:all .3s; }
+.tab.active { background:linear-gradient(135deg,var(--gold-dark),var(--gold)); color:var(--deep); font-weight:700; }
+
+.cal-wrapper { overflow-x:auto; }
+.calendar-header { display:grid; grid-template-columns:48px repeat(7,1fr); gap:5px; margin-bottom:6px; padding:0 2px; min-width:420px; }
+.cal-label { text-align:center; font-size:.72rem; color:var(--gold); font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 0; }
+.calendar-grid { display:grid; grid-template-columns:48px repeat(7,1fr); gap:5px; min-width:420px; }
+.day-num-label { display:flex; align-items:center; justify-content:flex-end; padding-right:8px; font-size:.7rem; color:rgba(253,246,227,.25); font-family:'Amiri',serif; }
+
+.day-cell { background:rgba(22,38,55,.8); border:1px solid rgba(201,168,76,.1); border-radius:10px; padding:7px 5px; min-height:70px; cursor:pointer; transition:all .25s; position:relative; overflow:hidden; }
+.day-cell:hover { border-color:rgba(201,168,76,.45); background:rgba(30,55,80,.9); transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,.3); }
+.day-cell.today { border-color:var(--gold); background:rgba(201,168,76,.08); box-shadow:0 0 18px rgba(201,168,76,.15); }
+.day-cell.today::before { content:''; position:absolute; top:0;left:0;right:0; height:2px; background:linear-gradient(90deg,var(--gold-dark),var(--gold-light)); }
+.day-cell.friday { border-color:rgba(42,138,159,.3); }
+.day-cell.empty { visibility:hidden; cursor:default; }
+
+.day-greg { font-size:.62rem; color:rgba(253,246,227,.3); display:flex; justify-content:space-between; align-items:center; margin-bottom:2px; }
+.day-num { font-family:'Amiri',serif; font-size:1.15rem; color:var(--gold-light); line-height:1; margin-bottom:4px; }
+.day-cell.today .day-num { color:var(--gold); font-weight:700; }
+.jumu-badge { font-size:.52rem; color:var(--teal-light); background:rgba(42,138,159,.15); border-radius:3px; padding:1px 3px; }
+.event-dots { display:flex; flex-wrap:wrap; gap:2px; margin-top:3px; }
+.event-dot { width:8px; height:8px; border-radius:50%; opacity:.9; }
+
+.event-list { display:flex; flex-direction:column; gap:10px; }
+.event-card { background:rgba(22,38,55,.8); border:1px solid rgba(201,168,76,.12); border-radius:14px; padding:14px 18px; display:flex; align-items:center; gap:14px; transition:all .3s; }
+.event-card:hover { border-color:rgba(201,168,76,.35); transform:translateX(4px); }
+.event-card-date { text-align:center; min-width:48px; }
+.day-big { font-family:'Amiri',serif; font-size:2rem; color:var(--gold); line-height:1; }
+.weekday { font-size:.68rem; color:rgba(253,246,227,.4); text-transform:uppercase; letter-spacing:.07em; }
+.event-card-bar { width:3px; align-self:stretch; border-radius:2px; flex-shrink:0; }
+.event-card-content { flex:1; }
+.type-label { font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; margin-bottom:3px; font-weight:700; }
+.ev-title { font-size:.98rem; color:var(--cream); margin-bottom:5px; font-weight:500; }
+.ev-note { font-size:.78rem; color:rgba(253,246,227,.4); margin-bottom:7px; }
+.event-card-members { display:flex; flex-wrap:wrap; gap:5px; }
+.member-tag { font-size:.7rem; padding:2px 10px; border-radius:10px; font-weight:500; }
+.delete-btn { background:rgba(255,60,60,.1); border:1px solid rgba(255,60,60,.2); color:rgba(255,100,100,.7); width:32px; height:32px; border-radius:8px; cursor:pointer; font-size:.85rem; display:flex; align-items:center; justify-content:center; transition:all .2s; flex-shrink:0; }
+.delete-btn:hover { background:rgba(255,60,60,.25); color:#ff6060; }
+.empty-state { text-align:center; padding:60px 20px; color:rgba(253,246,227,.3); }
+.empty-state span { font-size:3rem; display:block; margin-bottom:12px; }
+
+.fab { position:fixed; bottom:28px; right:28px; width:56px; height:56px; background:linear-gradient(135deg,var(--gold-dark),var(--gold)); border:none; border-radius:50%; color:var(--deep); font-size:1.7rem; cursor:pointer; box-shadow:0 8px 24px rgba(201,168,76,.4); transition:all .3s; z-index:50; display:flex; align-items:center; justify-content:center; }
+.fab:hover { transform:scale(1.12) rotate(15deg); box-shadow:0 12px 32px rgba(201,168,76,.55); }
+
+/* MODAL */
+.modal-overlay {
+  position:fixed; inset:0;
+  background:rgba(0,0,0,.75);
+  backdrop-filter:blur(6px);
+  z-index:9999;
+  display:flex; align-items:center; justify-content:center;
+  padding:20px;
+  visibility:hidden;
+  opacity:0;
+  transition:opacity .3s, visibility .3s;
+}
+.modal-overlay.open {
+  visibility:visible;
+  opacity:1;
+}
+.modal {
+  background:var(--deep2);
+  border:1px solid rgba(201,168,76,.35);
+  border-radius:20px;
+  padding:28px 28px 24px;
+  max-width:480px;
+  width:100%;
+  position:relative;
+  box-shadow:0 24px 80px rgba(0,0,0,.6);
+  transform:translateY(28px);
+  transition:transform .3s;
+  max-height:88vh;
+  overflow-y:auto;
+}
+.modal-overlay.open .modal { transform:translateY(0); }
+.modal h2 { font-family:'Amiri',serif; color:var(--gold-light); font-size:1.5rem; margin-bottom:4px; padding-right:36px; }
+.modal-date { color:rgba(253,246,227,.5); font-size:.83rem; margin-bottom:22px; }
+.close-btn { position:absolute; top:14px; right:14px; background:rgba(255,255,255,.07); border:none; color:var(--cream); width:34px; height:34px; border-radius:50%; cursor:pointer; font-size:1.1rem; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+.close-btn:hover { background:rgba(255,255,255,.16); }
+
+.form-group { margin-bottom:15px; }
+.form-group label { display:block; font-size:.75rem; color:var(--gold); text-transform:uppercase; letter-spacing:.1em; margin-bottom:6px; font-weight:700; }
+.form-group select,
+.form-group input,
+.form-group textarea {
+  width:100%;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(201,168,76,.22);
+  border-radius:10px;
+  padding:10px 14px;
+  color:var(--cream);
+  font-family:'Tajawal',sans-serif;
+  font-size:.95rem;
+  outline:none;
+  transition:border-color .3s;
+}
+.form-group select { -webkit-appearance:auto; appearance:auto; }
+.form-group select:focus,
+.form-group input:focus,
+.form-group textarea:focus { border-color:var(--gold); box-shadow:0 0 0 2px rgba(201,168,76,.15); }
+.form-group select option { background:#162637; color:#FDF6E3; }
+.form-group textarea { resize:vertical; }
+
+.family-checks { display:flex; flex-wrap:wrap; gap:8px; }
+.fcheck {
+  display:inline-flex; align-items:center; gap:6px;
+  border-radius:20px; padding:7px 14px;
+  cursor:pointer; transition:all .2s;
+  font-size:.85rem; user-select:none;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.05);
+}
+.fcheck.selected { background:rgba(255,255,255,.13); }
+
+.btn-row { display:flex; gap:10px; margin-top:22px; }
+.btn { flex:1; padding:12px; border-radius:12px; border:none; font-family:'Tajawal',sans-serif; font-size:.95rem; font-weight:700; cursor:pointer; transition:all .3s; }
+.btn-primary { background:linear-gradient(135deg,var(--gold-dark),var(--gold)); color:var(--deep); }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(201,168,76,.35); }
+.btn-secondary { background:rgba(255,255,255,.06); color:var(--cream); border:1px solid rgba(255,255,255,.1); }
+.btn-secondary:hover { background:rgba(255,255,255,.1); }
+
+@keyframes fadeIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <span class="arabic-ornament">☽ ✦ ☽</span>
+    <h1>رمضان المبارك</h1>
+    <h2>Ramadan Kalender 1447 H</h2>
+    <p>Familie · Einladungen · Besuche</p>
+    <div class="header-divider"><span style="color:var(--gold)">✦</span></div>
+  </header>
+
+  <div class="info-bar">
+    <div class="info-pill">🌙 20. Feb – 21. März 2026</div>
+    <div class="info-pill">⭐ 30 gesegnete Tage</div>
+    <div class="info-pill">📅 <span id="todayLabel">–</span></div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-card"><div class="stat-num" id="sTotal">0</div><div class="stat-label">Termine</div></div>
+    <div class="stat-card"><div class="stat-num" id="sInvited">0</div><div class="stat-label">Eingeladen</div></div>
+    <div class="stat-card"><div class="stat-num" id="sHosting">0</div><div class="stat-label">Besuch</div></div>
+    <div class="stat-card"><div class="stat-num" id="sLeft">0</div><div class="stat-label">Tage noch</div></div>
+  </div>
+
+  <div class="legend" id="legend"></div>
+
+  <div class="tabs">
+    <button class="tab active" id="tabCal" onclick="switchTab('calendar')">📅 Kalender</button>
+    <button class="tab" id="tabList" onclick="switchTab('list')">📋 Liste</button>
+  </div>
+
+  <div id="calView">
+    <div class="cal-wrapper">
+      <div class="calendar-header" id="calHeader"></div>
+      <div class="calendar-grid" id="calGrid"></div>
+    </div>
+  </div>
+
+  <div id="listView" style="display:none">
+    <div class="event-list" id="eventList"></div>
+  </div>
+</div>
+
+<button class="fab" id="fabBtn">＋</button>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="overlay">
+  <div class="modal" id="modal">
+    <button class="close-btn" id="closeBtn">✕</button>
+    <h2>✦ Termin eintragen</h2>
+    <div class="modal-date" id="modalDateLabel"></div>
+
+    <div class="form-group">
+      <label>Art des Termins</label>
+      <select id="fType">
+        <option value="invited">🍽️ Wir sind eingeladen</option>
+        <option value="hosting">🏠 Wir empfangen Besuch</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Ramadan-Tag (1 – 30)</label>
+      <input type="number" id="fDay" min="1" max="30" placeholder="z.B. 15">
+    </div>
+
+    <div class="form-group">
+      <label>Titel / Bei wem / Von wem</label>
+      <input type="text" id="fTitle" placeholder="z.B. Iftar bei Familie Al-Hassan">
+    </div>
+
+    <div class="form-group">
+      <label>Uhrzeit / Notiz (optional)</label>
+      <textarea id="fNote" rows="2" placeholder="z.B. 19:30 Uhr, Blumenstr. 4"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Wer ist dabei?</label>
+      <div class="family-checks" id="fChecks"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="cancelBtn">Abbrechen</button>
+      <button class="btn btn-primary" id="saveBtn">Speichern ✦</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const RAM_START = new Date(2026, 1, 20); // 20. Februar 2026
+const DAYS = 30;
+const WD = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+const FAMILY = [
+  { name:'Mūsā',    color:'#C9A84C', emoji:'🌟' },
+  { name:'Fatima',  color:'#E88B8B', emoji:'🌹' },
+  { name:'Yasin',   color:'#7BC8A4', emoji:'🌿' },
+  { name:'Ilyas',   color:'#7BA8D8', emoji:'💙' },
+  { name:'Khadija', color:'#C88BD8', emoji:'💜' },
+];
+
+let events = [];
+try { events = JSON.parse(localStorage.getItem('ram1446') || '[]'); } catch(e){}
+function save() { try { localStorage.setItem('ram1446', JSON.stringify(events)); } catch(e){} }
+
+function dayToDate(d) {
+  const r = new Date(RAM_START);
+  r.setDate(r.getDate() + d - 1);
+  return r;
+}
+function todayRamDay() {
+  const t = new Date(); t.setHours(0,0,0,0);
+  const diff = Math.round((t - RAM_START) / 86400000) + 1;
+  return (diff >= 1 && diff <= 30) ? diff : null;
+}
+
+// Legend
+function buildLegend() {
+  document.getElementById('legend').innerHTML = FAMILY.map(f =>
+    `<div class="family-badge"><span class="dot" style="background:${f.color}"></span><span>${f.emoji} ${f.name}</span></div>`
+  ).join('');
+}
+
+// Stats
+function updateStats() {
+  document.getElementById('sTotal').textContent   = events.length;
+  document.getElementById('sInvited').textContent = events.filter(e=>e.type==='invited').length;
+  document.getElementById('sHosting').textContent = events.filter(e=>e.type==='hosting').length;
+  const now = new Date(); now.setHours(0,0,0,0);
+  const end = new Date(RAM_START); end.setDate(end.getDate() + DAYS - 1);
+  document.getElementById('sLeft').textContent = Math.max(0, Math.ceil((end-now)/86400000));
+  const tr = todayRamDay();
+  document.getElementById('todayLabel').textContent = tr ? `Heute: ${tr}. Ramadan` : 'Außerhalb Ramadan';
+}
+
+// Calendar
+function buildCalendar() {
+  document.getElementById('calHeader').innerHTML =
+    '<div></div>' + WD.map(w=>`<div class="cal-label">${w}</div>`).join('');
+
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = '';
+  const today = todayRamDay();
+  const startDow = RAM_START.getDay();
+
+  let cells = [];
+  for (let i=0;i<startDow;i++) cells.push(null);
+  for (let d=1;d<=DAYS;d++) cells.push(d);
+  while (cells.length % 7) cells.push(null);
+
+  for (let w=0; w < cells.length/7; w++) {
+    const lbl = document.createElement('div');
+    lbl.className = 'day-num-label';
+    lbl.textContent = 'W'+(w+1);
+    grid.appendChild(lbl);
+
+    for (let c=0;c<7;c++) {
+      const day = cells[w*7+c];
+      const cell = document.createElement('div');
+      if (!day) {
+        cell.className = 'day-cell empty';
+        grid.appendChild(cell);
+        continue;
+      }
+      cell.className = 'day-cell' + (day===today?' today':'');
+      const date = dayToDate(day);
+      const isFri = date.getDay() === 5;
+      if (isFri) cell.classList.add('friday');
+      const evs = events.filter(e=>e.day===day);
+      cell.innerHTML = `
+        <div class="day-greg">
+          <span>${date.getDate()}.${date.getMonth()+1}</span>
+          ${isFri?'<span class="jumu-badge">Jum\'a</span>':''}
+        </div>
+        <div class="day-num">${day}</div>
+        <div class="event-dots">
+          ${evs.map(ev=>{
+            const first = FAMILY.find(f=>(ev.members||[]).includes(f.name));
+            const col = first ? first.color : (ev.type==='invited'?'#C9A84C':'#7BC8A4');
+            return `<div class="event-dot" style="background:${col}" title="${ev.title}"></div>`;
+          }).join('')}
+        </div>
+      `;
+      cell.addEventListener('click', ()=>openModal(day));
+      grid.appendChild(cell);
+    }
+  }
+}
+
+// List
+function buildList() {
+  const el = document.getElementById('eventList');
+  const sorted = [...events].sort((a,b)=>a.day-b.day);
+  if (!sorted.length) {
+    el.innerHTML = `<div class="empty-state"><span>🌙</span>Noch keine Termine.<br>Tippe auf <b>＋</b> oder klicke auf einen Kalendertag.</div>`;
+    return;
+  }
+  el.innerHTML = sorted.map((ev,i)=>{
+    const date = dayToDate(ev.day);
+    const col = ev.type==='invited'?'#C9A84C':'#7BC8A4';
+    const tl  = ev.type==='invited'?'🍽️ Eingeladen':'🏠 Besuch empfangen';
+    return `
+      <div class="event-card" style="animation:fadeIn .4s ${i*.05}s both">
+        <div class="event-card-date">
+          <div class="day-big">${ev.day}</div>
+          <div class="weekday">${WD[date.getDay()]}</div>
+          <div style="font-size:.62rem;color:rgba(253,246,227,.3);margin-top:2px">${date.getDate()}.${date.getMonth()+1}</div>
+        </div>
+        <div class="event-card-bar" style="background:${col}"></div>
+        <div class="event-card-content">
+          <div class="type-label" style="color:${col}">${tl}</div>
+          <div class="ev-title">${ev.title||'–'}</div>
+          ${ev.note?`<div class="ev-note">${ev.note}</div>`:''}
+          <div class="event-card-members">
+            ${(ev.members||[]).map(m=>{
+              const f=FAMILY.find(x=>x.name===m);
+              return f?`<span class="member-tag" style="background:${f.color}22;color:${f.color};border:1px solid ${f.color}44">${f.emoji} ${f.name}</span>`:'';
+            }).join('')}
+          </div>
+        </div>
+        <button class="delete-btn" data-id="${ev.id}">🗑</button>
+      </div>`;
+  }).join('');
+  el.querySelectorAll('.delete-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if(confirm('Diesen Termin löschen?')) {
+        events = events.filter(e=>String(e.id)!==String(btn.dataset.id));
+        save(); renderAll();
+      }
+    });
+  });
+}
+
+// Tabs
+let currentTab = 'calendar';
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById('tabCal').classList.toggle('active', tab==='calendar');
+  document.getElementById('tabList').classList.toggle('active', tab==='list');
+  document.getElementById('calView').style.display  = tab==='calendar'?'block':'none';
+  document.getElementById('listView').style.display = tab==='list'?'block':'none';
+  if (tab==='list') buildList();
+}
+
+// Modal
+const overlay = document.getElementById('overlay');
+const modal   = document.getElementById('modal');
+
+function openModal(day) {
+  document.getElementById('fDay').value   = day || '';
+  document.getElementById('fTitle').value = '';
+  document.getElementById('fNote').value  = '';
+  document.getElementById('fType').value  = 'invited';
+
+  if (day) {
+    const d = dayToDate(day);
+    document.getElementById('modalDateLabel').textContent =
+      `${day}. Ramadan — ${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()} (${WD[d.getDay()]})`;
+  } else {
+    document.getElementById('modalDateLabel').textContent = 'Neuen Termin hinzufügen';
+  }
+
+  // Rebuild checkboxes
+  const box = document.getElementById('fChecks');
+  box.innerHTML = '';
+  FAMILY.forEach(f => {
+    const lbl = document.createElement('label');
+    lbl.className = 'fcheck';
+    lbl.style.cssText = `color:${f.color};border-color:${f.color}44`;
+    lbl.textContent = `${f.emoji} ${f.name}`;
+
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.value = f.name;
+    cb.style.display = 'none';
+    lbl.prepend(cb);
+
+    lbl.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      cb.checked = !cb.checked;
+      lbl.classList.toggle('selected', cb.checked);
+      lbl.style.background = cb.checked ? f.color+'22' : 'rgba(255,255,255,.05)';
+    });
+    box.appendChild(lbl);
+  });
+
+  overlay.classList.add('open');
+  setTimeout(()=>document.getElementById('fTitle').focus(), 100);
+}
+
+function closeModal() {
+  overlay.classList.remove('open');
+}
+
+function saveEvent() {
+  const day   = parseInt(document.getElementById('fDay').value);
+  const type  = document.getElementById('fType').value;
+  const title = document.getElementById('fTitle').value.trim();
+  const note  = document.getElementById('fNote').value.trim();
+  const members = [...document.querySelectorAll('#fChecks input[type=checkbox]:checked')].map(i=>i.value);
+
+  if (!day || day < 1 || day > 30) {
+    alert('Bitte einen Ramadan-Tag zwischen 1 und 30 eingeben.');
+    return;
+  }
+  if (!title) {
+    alert('Bitte einen Titel eingeben.');
+    return;
+  }
+
+  events.push({ id: Date.now(), day, type, title, note, members });
+  save();
+  closeModal();
+  renderAll();
+}
+
+// Wire up buttons
+document.getElementById('fabBtn').addEventListener('click', ()=>openModal(null));
+document.getElementById('closeBtn').addEventListener('click', closeModal);
+document.getElementById('cancelBtn').addEventListener('click', closeModal);
+document.getElementById('saveBtn').addEventListener('click', saveEvent);
+overlay.addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+modal.addEventListener('click', e=>e.stopPropagation());
+
+function renderAll() {
+  updateStats();
+  buildCalendar();
+  if (currentTab==='list') buildList();
+}
+
+buildLegend();
+renderAll();
+</script>
+</body>
+</html>
